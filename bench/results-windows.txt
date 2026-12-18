@@ -1,0 +1,20 @@
+Windows parallel literal search benchmark
+sample: F:\OneDrive\Documents\Git\grep-tool\samples\benchmark.txt (33554488 bytes)
+pattern: BENCHMARK_NEEDLE_7F3A9C
+rounds: 7 measured + 2 warmup; each round runs findstr.exe and grep.exe on two threads
+warmup 1/2: findstr=71.01 ms  grep.exe=92.37 ms  parallel=94.29 ms  matches=385
+warmup 2/2: findstr=58.33 ms  grep.exe=88.85 ms  parallel=89.02 ms  matches=385
+round 1/7: findstr=59.39 ms  grep.exe=91.85 ms  parallel=91.94 ms  matches=385
+round 2/7: findstr=58.07 ms  grep.exe=88.09 ms  parallel=88.20 ms  matches=385
+round 3/7: findstr=54.55 ms  grep.exe=87.53 ms  parallel=87.72 ms  matches=385
+round 4/7: findstr=75.79 ms  grep.exe=103.67 ms  parallel=103.93 ms  matches=385
+round 5/7: findstr=59.47 ms  grep.exe=86.49 ms  parallel=86.61 ms  matches=385
+round 6/7: findstr=62.24 ms  grep.exe=87.58 ms  parallel=87.69 ms  matches=385
+round 7/7: findstr=56.83 ms  grep.exe=85.28 ms  parallel=85.79 ms  matches=385
+
+Summary (ms, 7 measured rounds; warmups excluded):
+series             mean       median          min
+findstr           60.91        59.39        54.55
+grep.exe          90.07        87.58        85.28
+parallel          90.27        87.72        85.79
+Output check: PASS (byte-identical stdout, 385 matching lines, SHA-256 965559599fe6d150db2d1d6fe59a9ebb3379f4e79d8bde118e4302d9d402d3e0)

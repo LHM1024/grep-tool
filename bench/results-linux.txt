@@ -1,0 +1,20 @@
+Linux parallel literal search benchmark
+sample: /tmp/grep-tool-benchmark.txt (33554488 bytes)
+pattern: BENCHMARK_NEEDLE_7F3A9C
+rounds: 7 measured + 2 warmup; each round starts grep and grep-tool together
+warmup 1/2: grep=10.093 ms  grep-tool=19.674 ms  parallel=19.674 ms  matches=385
+warmup 2/2: grep=10.348 ms  grep-tool=16.188 ms  parallel=16.188 ms  matches=385
+round 1/7: grep=9.557 ms  grep-tool=15.528 ms  parallel=15.528 ms  matches=385
+round 2/7: grep=9.982 ms  grep-tool=16.549 ms  parallel=16.549 ms  matches=385
+round 3/7: grep=9.562 ms  grep-tool=16.641 ms  parallel=16.641 ms  matches=385
+round 4/7: grep=11.072 ms  grep-tool=17.786 ms  parallel=17.786 ms  matches=385
+round 5/7: grep=9.526 ms  grep-tool=15.646 ms  parallel=15.646 ms  matches=385
+round 6/7: grep=9.999 ms  grep-tool=19.408 ms  parallel=19.408 ms  matches=385
+round 7/7: grep=11.656 ms  grep-tool=22.686 ms  parallel=22.686 ms  matches=385
+
+Summary (ms, 7 measured rounds; warmups excluded):
+series             mean       median          min
+grep             10.194        9.983        9.527
+grep-tool        17.750       16.642       15.528
+parallel         17.750       16.642       15.528
+Output check: PASS (byte-identical stdout, 385 matching lines, SHA-256 965559599fe6d150db2d1d6fe59a9ebb3379f4e79d8bde118e4302d9d402d3e0)
