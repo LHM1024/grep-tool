@@ -1,0 +1,3 @@
+/build/
+/tests/grep-tool-*/
+*.exe

@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.16)
+project(grep-tool LANGUAGES CXX)
+add_executable(grep grep.cpp)
+target_compile_features(grep PRIVATE cxx_std_17)
+if(MSVC)
+    target_compile_options(grep PRIVATE /W4 /utf-8)
+else()
+    target_compile_options(grep PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+endif()
+if(WIN32)
+    target_link_libraries(grep PRIVATE shell32)
+endif()
+if(MINGW)
+    target_link_options(grep PRIVATE -static)
+endif()
+add_custom_command(TARGET grep POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "$<TARGET_FILE:grep>" "${CMAKE_CURRENT_SOURCE_DIR}/grep${CMAKE_EXECUTABLE_SUFFIX}"
+)
